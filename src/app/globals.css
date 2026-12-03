@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #141414;
+  --color-card: #242424;
+  --color-bubble: #353537;
+  --color-chip: #2e2e2e;
+  --color-fg: #f4f4f5;
+  --color-muted: #9a9aa2;
+  --color-soft: #b4b4bb;
+  --color-accent: #ff9124;
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+/* Faint dot grid that fades out down the page. */
+.dot-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000, transparent 70%);
+}
+
+/* Entrance: fade up out of a slight blur. Stagger with --d. */
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(6px);
+  }
+}
+
+/* Stickers pop in with a small overshoot, then settle at their tilt. */
+.sticker {
+  display: inline-flex;
+  vertical-align: middle;
+  margin: -0.2em 0.12em 0;
+  rotate: var(--tilt, 0deg);
+  animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: var(--d, 0ms);
+  transition: rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sticker:hover {
+  rotate: 0deg;
+  scale: 1.12;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -30deg;
+  }
+}
+
+.toggle-knob {
+  animation: knob 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes knob {
+  from {
+    translate: -100% 0;
+  }
+}
+.toggle-track {
+  animation: track 0.5s ease both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes track {
+  from {
+    background: #4a4a4d;
+  }
+}
+
+.bubble-in {
+  animation: bubble 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  transform-origin: bottom left;
+}
+.bubble-in-right {
+  animation: bubble 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  transform-origin: bottom right;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes bubble {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+.typing span {
+  animation: typing 1s ease-in-out infinite;
+}
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
