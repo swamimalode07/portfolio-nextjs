@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Dock } from "@/components/dock";
 import { GitHubIcon, GlobeIcon, MailIcon, XIcon } from "@/components/icons";
+import { SideTiles } from "@/components/side-tiles";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { profile, projects, socials } from "@/content";
 
@@ -17,6 +18,7 @@ export default function Home() {
 
   return (
     <>
+      <SideTiles />
       <main className="mx-auto max-w-[692px] px-6 pt-28 pb-40 text-base leading-[1.65] text-muted">
         <header className="rise flex items-center gap-3">
           <Image src={profile.avatar} alt="" width={40} height={40} preload className="size-10 rounded-full" />

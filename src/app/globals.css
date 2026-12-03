@@ -11,6 +11,7 @@
   --hover: rgb(255 255 255 / 0.07);
   --dock: rgb(28 28 30 / 0.75);
   --tooltip: #2c2c2e;
+  --tile: #1b1b1b;
   color-scheme: dark;
 }
 
@@ -24,6 +25,7 @@
   --hover: rgb(0 0 0 / 0.05);
   --dock: rgb(255 255 255 / 0.75);
   --tooltip: #ffffff;
+  --tile: #f6f3ee;
   color-scheme: light;
 }
 
@@ -43,6 +45,53 @@
 html {
   background: var(--bg);
   color: var(--fg);
+}
+
+/* Side mosaics: tile grids in both gutters, mirrored, framing the column.
+   Only shown when the gutters are wide enough to hold them. */
+.tiles {
+  display: none;
+  position: absolute;
+  top: 16px;
+  width: min(340px, calc((100vw - 692px) / 2 - 40px));
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 146px;
+  gap: 8px;
+  pointer-events: none;
+}
+.tiles-left {
+  left: 16px;
+}
+.tiles-right {
+  right: 16px;
+}
+@media (min-width: 1180px) {
+  .tiles {
+    display: grid;
+  }
+}
+
+.tile {
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: var(--tile);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 4%, transparent);
+  pointer-events: auto;
+  animation: tile-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 60ms + 150ms);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.tile:hover {
+  background: color-mix(in srgb, var(--tile) 85%, var(--fg) 4%);
+  border-color: var(--line);
+}
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
 }
 
 body {
