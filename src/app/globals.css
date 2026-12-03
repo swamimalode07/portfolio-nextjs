@@ -54,14 +54,6 @@ body {
   background: color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
-/* Theme switch: the new theme grows out of the toggle as a circle
-   (origin and radius set from JS). */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
 /* Entrance: fade up out of a slight blur. Stagger with --d. */
 .rise {
   animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
