@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { GlassRuntime } from "@/components/glass-runtime";
 import { profile } from "@/content";
 import "./globals.css";
 
@@ -29,10 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-dvh">
-        {children}
-        <GlassRuntime />
-      </body>
+      <body className="min-h-dvh">{children}</body>
     </html>
   );
 }
