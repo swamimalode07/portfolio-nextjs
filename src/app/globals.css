@@ -11,7 +11,6 @@
   --hover: rgb(255 255 255 / 0.07);
   --dock: rgb(28 28 30 / 0.75);
   --tooltip: #2c2c2e;
-  --tile: #1b1b1b;
   color-scheme: dark;
 }
 
@@ -25,7 +24,6 @@
   --hover: rgb(0 0 0 / 0.05);
   --dock: rgb(255 255 255 / 0.75);
   --tooltip: #ffffff;
-  --tile: #f6f3ee;
   color-scheme: light;
 }
 
@@ -47,7 +45,7 @@ html {
   color: var(--fg);
 }
 
-/* Side mosaics: tile grids in both gutters, mirrored, framing the column.
+/* Side mosaics: box grids in both gutters, mirrored, framing the column.
    Only shown when the gutters are wide enough to hold them. */
 .tiles {
   display: none;
@@ -58,12 +56,20 @@ html {
   grid-auto-rows: 146px;
   gap: 8px;
   pointer-events: none;
+  mask-composite: intersect;
 }
+/* Each side melts toward the text column and toward the bottom. */
 .tiles-left {
   left: 16px;
+  mask-image:
+    linear-gradient(to right, #000 45%, rgb(0 0 0 / 0.25) 100%),
+    linear-gradient(to bottom, #000 62%, rgb(0 0 0 / 0.1) 100%);
 }
 .tiles-right {
   right: 16px;
+  mask-image:
+    linear-gradient(to left, #000 45%, rgb(0 0 0 / 0.25) 100%),
+    linear-gradient(to bottom, #000 62%, rgb(0 0 0 / 0.1) 100%);
 }
 @media (min-width: 1180px) {
   .tiles {
@@ -71,27 +77,101 @@ html {
   }
 }
 
+/* Animatable spotlight color for the hover glow. */
+@property --spot {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
 .tile {
-  border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-  background: var(--tile);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 4%, transparent);
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
   pointer-events: auto;
-  animation: tile-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 60ms + 150ms);
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease;
+  /* Pointer spotlight over a soft top-lit fill. */
+  background:
+    radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 70%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fg) 5%, var(--bg)),
+      color-mix(in srgb, var(--fg) 1.5%, var(--bg))
+    );
+  transition: --spot 0.3s ease;
+  animation: tile-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 70ms + 150ms);
 }
 .tile:hover {
-  background: color-mix(in srgb, var(--tile) 85%, var(--fg) 4%);
-  border-color: var(--line);
+  --spot: color-mix(in srgb, var(--fg) 8%, transparent);
 }
 @keyframes tile-in {
   from {
     opacity: 0;
-    scale: 0.96;
+    scale: 0.97;
+    filter: blur(4px);
   }
+}
+
+/* Hairline border that catches light at the top and fades out below. */
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fg) 18%, transparent),
+    color-mix(in srgb, var(--fg) 5%, transparent) 55%,
+    color-mix(in srgb, var(--fg) 2%, transparent)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Texture layer, faded out from the tile's --at corner. */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at var(--at), #000, transparent 85%);
+}
+.tile[data-pattern="lines"]::after {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--fg) 16%, transparent) 0 1px,
+    transparent 1px 9px
+  );
+}
+.tile[data-pattern="dots"]::after {
+  background: radial-gradient(color-mix(in srgb, var(--fg) 30%, transparent) 1px, transparent 1.6px) 0 0 / 10px
+    10px;
+}
+.tile[data-pattern="grid"]::after {
+  background:
+    linear-gradient(color-mix(in srgb, var(--fg) 13%, transparent) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(90deg, color-mix(in srgb, var(--fg) 13%, transparent) 1px, transparent 1px) 0 0 / 18px 18px;
+}
+.tile[data-pattern="rings"]::after {
+  background: repeating-radial-gradient(
+    circle at var(--at),
+    color-mix(in srgb, var(--fg) 16%, transparent) 0 1px,
+    transparent 1px 12px
+  );
+}
+/* The only brand color in the frame. */
+.tile[data-pattern="glow"]::after {
+  mask-image: none;
+  background: radial-gradient(
+    circle at var(--at),
+    color-mix(in srgb, var(--accent) 55%, transparent),
+    color-mix(in srgb, var(--accent) 14%, transparent) 45%,
+    transparent 75%
+  );
 }
 
 body {
