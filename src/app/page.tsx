@@ -21,10 +21,10 @@ export default function Home() {
         <header className="rise flex items-center gap-3">
           <Image src={profile.avatar} alt="" width={40} height={40} preload className="size-10 rounded-full" />
           <div className="leading-6">
-            <h1 className="font-medium text-fg">{profile.name}</h1>
+            <h1 className="morph font-medium text-fg">{profile.name}</h1>
             <p className="font-medium">{profile.role}</p>
           </div>
-          <div className="ml-auto text-[28px]">
+          <div className="ml-auto self-start pt-0.5">
             <ThemeToggle />
           </div>
         </header>
@@ -42,7 +42,17 @@ export default function Home() {
             {projects.map((p) => (
               <li key={p.name}>
                 <a href={p.url} target="_blank" rel="noreferrer" className="group block leading-6">
-                  <span className="block text-fg transition-colors group-hover:text-accent">{p.name}</span>
+                  <span className="flex items-baseline gap-2 text-fg">
+                    <span className="morph">{p.name}</span>
+                    {/* Allo turns a typed "->" into an arrow (clig). */}
+                    <span
+                      aria-hidden
+                      className="-translate-x-1.5 text-accent opacity-0 transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-0 group-hover:opacity-100"
+                    >
+                      -&gt;
+                    </span>
+                    {p.meta && <span className="ml-auto text-sm text-muted tabular-nums">{p.meta}</span>}
+                  </span>
                   <span className="block">{p.description}</span>
                 </a>
               </li>

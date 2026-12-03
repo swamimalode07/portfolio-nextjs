@@ -75,32 +75,37 @@ body {
   }
 }
 
-/* Sticker-style toggle: pops in with a small overshoot, settles at its tilt. */
-.sticker {
-  display: inline-flex;
-  vertical-align: middle;
-  rotate: var(--tilt, 0deg);
-  animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  animation-delay: var(--d, 0ms);
+/* Allo axis morphs: weight and roundness animate like the font's own
+   specimen. The overshoot easing gives the letters a little bounce. */
+.axis,
+.morph {
   transition:
-    rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-    scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.sticker:hover {
-  rotate: 0deg;
-  scale: 1.12;
-}
-@keyframes pop {
-  from {
-    opacity: 0;
-    scale: 0.3;
-    rotate: -30deg;
-  }
+    font-weight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    font-variation-settings 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.25s ease;
 }
 
-/* Theme toggle knob slides between ends. */
-.theme-knob {
-  transition: translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+/* Theme switch words: active is heavy + round, inactive is light + crisp. */
+.axis {
+  font-weight: 360;
+  font-variation-settings: "ROND" 20;
+  color: var(--muted);
+}
+.axis[data-on="true"] {
+  font-weight: 680;
+  font-variation-settings: "ROND" 100;
+  color: var(--fg);
+}
+.group:hover .axis:not([data-on="true"]) {
+  font-weight: 480;
+  color: var(--soft);
+}
+
+/* Names thicken and round off on hover. */
+.morph:hover,
+.group:hover .morph {
+  font-weight: 640;
+  font-variation-settings: "ROND" 100;
 }
 
 /* Dock slides up from below the fold. Uses transform, since the dock's

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useSyncExternalStore, type CSSProperties } from "react";
+import { useRef, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
@@ -13,7 +13,8 @@ function subscribe(onChange: () => void) {
 const readTheme = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
 /**
- * The headline's toggle sticker, wired up as the light/dark switch.
+ * "light / dark" set in type: the active word sits heavier and rounder
+ * (Allo's wght + ROND axes), and the two words morph across on switch.
  * The new theme grows out of the toggle in a circle (View Transitions),
  * falling back to an instant swap.
  */
@@ -55,34 +56,17 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={`Switch to ${next} mode`}
-      className="sticker cursor-pointer outline-none focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-accent focus-visible:[&>span]:ring-offset-2 focus-visible:[&>span]:ring-offset-bg"
-      style={{ "--tilt": "-4deg", "--d": "560ms" } as CSSProperties}
+      className="group flex cursor-pointer items-baseline gap-1.5 rounded-md text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
-      <span className="flex h-[0.83em] w-[1.5em] items-center rounded-full border-[2.5px] border-white bg-accent p-[0.08em] shadow-[0_4px_12px_rgb(0_0_0/0.4)]">
-        <span
-          className="theme-knob grid size-[0.53em] place-items-center rounded-full bg-white text-accent"
-          style={{ translate: theme === "dark" ? "calc(0.81em - 5px) 0" : "0 0" }}
-        >
-          {theme === "dark" ? <MoonIcon /> : <SunIcon />}
-        </span>
+      <span className="axis" data-on={theme === "light"}>
+        light
+      </span>
+      <span className="text-line" aria-hidden>
+        /
+      </span>
+      <span className="axis" data-on={theme === "dark"}>
+        dark
       </span>
     </button>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="size-[0.32em]" aria-hidden>
-      <path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z" />
-    </svg>
-  );
-}
-
-function SunIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" className="size-[0.34em]" aria-hidden>
-      <circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none" />
-      <path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.9 4.9l1 1M18.1 18.1l1 1M4.9 19.1l1-1M18.1 5.9l1-1" />
-    </svg>
   );
 }

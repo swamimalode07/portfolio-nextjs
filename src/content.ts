@@ -18,7 +18,8 @@ export const socials = {
 export const projects = [
   {
     name: "rareui.com",
-    description: "Rare, animated React components. 2.7k stars, 1.4M+ pageviews.",
+    description: "Rare, animated React components. 1.4M+ pageviews.",
+    meta: "★ 2.7k",
     url: "https://rareui.com",
   },
   {
