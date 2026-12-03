@@ -1,10 +1,9 @@
 import type { ComponentType } from "react";
-import { LocalTime } from "./local-time";
 
 export type DockLink = { label: string; href: string; icon: ComponentType<{ className?: string }> };
 
-/** Taskbar pinned to the bottom of the viewport: a pill of icon circles, then a live clock. */
-export function Dock({ links, timeZone }: { links: DockLink[]; timeZone: string }) {
+/** Taskbar pinned to the bottom of the viewport: a pill of icon circles. */
+export function Dock({ links }: { links: DockLink[] }) {
   return (
     <nav
       aria-label="Links"
@@ -22,14 +21,6 @@ export function Dock({ links, timeZone }: { links: DockLink[]; timeZone: string 
           <Icon className="size-[18px]" />
         </a>
       ))}
-
-      <span className="flex h-11 items-center gap-2 rounded-full bg-chip px-4 text-[13px] font-medium text-fg tabular-nums">
-        <span className="relative flex size-1.5" aria-hidden>
-          <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60" />
-          <span className="relative size-1.5 rounded-full bg-accent" />
-        </span>
-        <LocalTime timeZone={timeZone} />
-      </span>
     </nav>
   );
 }

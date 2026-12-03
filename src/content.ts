@@ -5,8 +5,6 @@ export const profile = {
   role: "Design Engineer",
   avatar: "/cat.png",
   email: "swami.malode22@vit.edu",
-  location: "India",
-  timeZone: "Asia/Kolkata",
 };
 
 export const socials = {

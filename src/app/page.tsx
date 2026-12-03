@@ -29,9 +29,9 @@ export default function Home() {
           </div>
         </header>
 
-        <Section title="Today" d={80}>
+        <Section title="Currently" d={80}>
           <p>
-            Currently the first design engineer at <A href="https://link.me">Linkme</A>. On the side I build{" "}
+            The first design engineer at <A href="https://link.me">Linkme</A>. On the side I build{" "}
             <A href="https://rareui.com">Rare UI</A>, an open-source library of rare, animated React components.
             Crafting design and iterating until everything feels right.
           </p>
@@ -67,7 +67,7 @@ export default function Home() {
           </p>
         </Section>
       </main>
-      <Dock links={links} timeZone={profile.timeZone} />
+      <Dock links={links} />
     </>
   );
 }
