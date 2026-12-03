@@ -97,6 +97,11 @@ body {
    Surfaces opt in with `.glass`; GlassRuntime picks the state, raises the
    tint to the contrast floor and attaches the rim lens. Numeric tokens are
    registered so surfaces glide between states. */
+@property --g-blur {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 3.5px;
+}
 @property --g-tint {
   syntax: "<number>";
   inherits: true;
@@ -184,14 +189,14 @@ body {
   color: var(--g-ink-1);
   background: color-mix(in srgb, var(--g-tint-color) calc(var(--g-tint) * 100%), transparent);
   /* Colour steps first, then the rim lens (set by GlassRuntime in Chromium). */
-  -webkit-backdrop-filter: blur(0px) saturate(var(--g-sat)) brightness(var(--g-bright));
-  backdrop-filter: blur(0px) saturate(var(--g-sat)) brightness(var(--g-bright)) var(--glass-lens,);
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(var(--g-bright));
+  backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(var(--g-bright)) var(--glass-lens,);
   box-shadow:
-    0 0 0 0.5px rgb(0 0 0 / var(--g-ring)),
-    0 6px 24px rgb(0 0 0 / var(--g-drop)),
-    inset 1.5px 1.5px 1px -1px rgb(255 255 255 / calc(0.95 * var(--g-edge))),
-    inset -1.5px -1.5px 1px -1px rgb(255 255 255 / calc(0.55 * var(--g-edge))),
-    inset 0 0 0 0.5px rgb(255 255 255 / calc(0.3 * var(--g-edge)));
+    0 0 0 0.5px rgb(0 0 0 / calc(var(--g-ring) * var(--g-quiet, 1))),
+    0 6px 24px rgb(0 0 0 / calc(var(--g-drop) * var(--g-quiet, 1))),
+    inset 1.5px 1.5px 1px -1px rgb(255 255 255 / calc(0.95 * var(--g-edge) * var(--g-quiet, 1))),
+    inset -1.5px -1.5px 1px -1px rgb(255 255 255 / calc(0.55 * var(--g-edge) * var(--g-quiet, 1))),
+    inset 0 0 0 0.5px rgb(255 255 255 / calc(0.3 * var(--g-edge) * var(--g-quiet, 1)));
   transition:
     --g-tint 0.3s ease,
     --g-sat 0.3s ease,
@@ -201,7 +206,8 @@ body {
     --g-drop 0.3s ease,
     --g-tint-color 0.3s ease,
     --g-ink-1 0.3s ease,
-    --g-ink-2 0.3s ease;
+    --g-ink-2 0.3s ease,
+    --g-blur 0.3s ease;
 }
 /* Edge light layer: top-left highlight and soft glows just inside the rim. */
 .glass::after {
@@ -212,13 +218,13 @@ body {
   border-radius: inherit;
   background: radial-gradient(
     circle at 0 0,
-    rgb(255 255 255 / calc(0.3 * var(--g-edge))),
+    rgb(255 255 255 / calc(0.3 * var(--g-edge) * var(--g-quiet, 1))),
     transparent 55%
   );
   box-shadow:
-    inset 0 1.5px 4px rgb(255 255 255 / calc(0.3 * var(--g-edge))),
-    inset 1.5px 0 4px rgb(255 255 255 / calc(0.2 * var(--g-edge))),
-    inset 0 -1.5px 4px rgb(0 0 0 / calc(0.08 * var(--g-edge)));
+    inset 0 1.5px 4px rgb(255 255 255 / calc(0.3 * var(--g-edge) * var(--g-quiet, 1))),
+    inset 1.5px 0 4px rgb(255 255 255 / calc(0.2 * var(--g-edge) * var(--g-quiet, 1))),
+    inset 0 -1.5px 4px rgb(0 0 0 / calc(0.08 * var(--g-edge) * var(--g-quiet, 1)));
   pointer-events: none;
 }
 /* Ink in fixed steps, no blend mode. */
@@ -228,8 +234,13 @@ body {
 .glass-ink-2 {
   color: var(--g-ink-2);
 }
-.glass-rule {
-  background: var(--g-ink-2);
+/* Quieter glass: same material, softer edge light and shadow. */
+.glass-quiet {
+  --g-quiet: 0.4;
+}
+/* No lens outside Chromium: 4× the blur instead (the tint gets +8% in JS). */
+.glass[data-lens="fallback"] {
+  --g-blur: 14px;
 }
 
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {

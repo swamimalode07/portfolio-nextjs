@@ -21,8 +21,8 @@ type State = "light" | "shaded" | "dark";
 const TINT_STRENGTH = 0.2;
 const CONTRAST_FLOOR = 4.5;
 const TINT_CAP = 0.92;
-const RIM_MAX = 17;
-const BEND = 0.35;
+const RIM_MAX = 72;
+const BEND = 0.55;
 const FALLBACK_TINT = 0.08;
 
 // Per state: tint colour, dense tint, backdrop brightness, primary ink.
