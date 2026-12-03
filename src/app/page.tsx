@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Dock } from "@/components/dock";
 import { GitHubIcon, GlobeIcon, MailIcon, XIcon } from "@/components/icons";
+import { StickerBoard } from "@/components/sticker-board";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { profile, projects, socials } from "@/content";
 
@@ -28,6 +29,10 @@ export default function Home() {
             <ThemeToggle />
           </div>
         </header>
+
+        <div className="mt-16">
+          <StickerBoard avatar={profile.avatar} />
+        </div>
 
         <Section title="Today" d={80}>
           <p>
