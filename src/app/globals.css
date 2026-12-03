@@ -85,11 +85,13 @@ body {
     color 0.25s ease;
 }
 
-/* Theme switch words: active is heavy + round, inactive is light + crisp. */
+/* Theme switch words: active is heavy + round, inactive is light + crisp.
+   Faster than the hover morph so the switch feels instant. */
 .axis {
   font-weight: 360;
   font-variation-settings: "ROND" 20;
   color: var(--muted);
+  transition-duration: 0.25s, 0.25s, 0.15s;
 }
 .axis[data-on="true"] {
   font-weight: 680;
