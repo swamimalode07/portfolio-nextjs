@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { profile } from "@/content";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+// Allo by Josh Puckett — https://allo.joshpuckett.me (SIL OFL 1.1)
+const allo = localFont({
+  src: "../../node_modules/allo-font/fonts/webfonts/AlloVariable.woff2",
+  variable: "--font-allo",
+  weight: "100 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -16,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
+    <html lang="en" className={`${allo.variable} antialiased`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

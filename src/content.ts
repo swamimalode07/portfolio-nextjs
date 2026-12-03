@@ -19,7 +19,7 @@ export const chat = {
   messages: [
     "Hi! 👋 I'm open to new work.",
     "I design and build interfaces with care, from the first sketch to the last micro-interaction.",
-    "What do you want to do?",
+    "Got something in mind?",
   ],
 };
 

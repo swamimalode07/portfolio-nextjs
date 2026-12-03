@@ -1,9 +1,8 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Chat } from "@/components/chat";
-import { CopyEmail } from "@/components/copy-email";
 import { ArrowIcon, GitHubIcon, GlobeIcon, MailIcon, StarIcon, XIcon } from "@/components/icons";
-import { LocalTime } from "@/components/local-time";
+import { Dock } from "@/components/dock";
 import { chat, featured, profile, projects, socials } from "@/content";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -19,7 +18,7 @@ export default function Home() {
   return (
     <>
       <div className="dot-grid" aria-hidden />
-      <main className="relative mx-auto flex max-w-[592px] flex-col px-4 pt-[100px] pb-16">
+      <main className="relative mx-auto flex max-w-[592px] flex-col px-4 pt-[100px] pb-32">
         {/* Header */}
         <header className="rise flex flex-col items-center text-center">
           <div className="rounded-full bg-[#2a2a2a] p-1 shadow-[0_8px_30px_rgb(0_0_0/0.45)]">
@@ -38,42 +37,22 @@ export default function Home() {
 
         {/* Headline */}
         <p
-          className="rise mt-8 text-center text-[29px] leading-[44px] font-semibold tracking-[-0.035em] sm:text-[36px] sm:leading-[52px] [&>span]:block [&>span]:whitespace-nowrap"
+          className="rise mt-8 text-center text-[clamp(23px,8.2vw,36px)] leading-[1.45] font-semibold tracking-[-0.035em] [&>span]:block [&>span]:whitespace-nowrap"
           style={delay(80)}
         >
           <span>
-            I design <CodeSticker /> and ship
+            Crafting <CodeSticker /> design
           </span>
           <span>
-            software that <ToggleSticker /> works
+            and iterating <ToggleSticker /> until
           </span>
           <span>
-            and <CatSticker /> feels right
+            everything <CatSticker /> feels right
           </span>
         </p>
 
-        {/* Socials */}
-        <nav className="rise mt-8 flex justify-center gap-2" style={delay(160)} aria-label="Social links">
-          {links.map(({ label, href, icon: Icon }) => (
-            <a
-              key={label}
-              href={href}
-              aria-label={label}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel="noreferrer"
-              className="grid size-[52px] place-items-center rounded-full bg-chip text-soft transition hover:-translate-y-0.5 hover:bg-[#383838] hover:text-fg active:scale-90"
-            >
-              <Icon className="size-5" />
-            </a>
-          ))}
-        </nav>
-
-        <div className="rise mt-8" style={delay(240)}>
-          <CopyEmail email={profile.email} />
-        </div>
-
         {/* Work with me */}
-        <Section title="Work with me" link={{ label: "swamii.me", href: socials.website }} d={320}>
+        <Section title="Work with me" link={{ label: "swamii.me", href: socials.website }} d={160}>
           <Chat
             avatar={profile.avatar}
             messages={chat.messages}
@@ -85,7 +64,7 @@ export default function Home() {
         </Section>
 
         {/* Featured */}
-        <Section title="Building" link={{ label: "GitHub", href: featured.repo }} d={400}>
+        <Section title="Building" link={{ label: "GitHub", href: featured.repo }} d={240}>
           <a
             href={featured.url}
             target="_blank"
@@ -112,7 +91,7 @@ export default function Home() {
         </Section>
 
         {/* Projects */}
-        <Section title="Projects" link={{ label: "All repos", href: `${socials.github}?tab=repositories` }} d={480}>
+        <Section title="Projects" link={{ label: "All repos", href: `${socials.github}?tab=repositories` }} d={320}>
           <ul className="overflow-hidden rounded-3xl bg-card p-1.5">
             {projects.map((p) => (
               <li key={p.name}>
@@ -141,11 +120,10 @@ export default function Home() {
             </a>
           </p>
           <span aria-hidden>·</span>
-          <p>
-            <LocalTime timeZone={profile.timeZone} /> in {profile.location}
-          </p>
+          <p>{profile.location}</p>
         </footer>
       </main>
+      <Dock links={links} timeZone={profile.timeZone} />
     </>
   );
 }
@@ -185,8 +163,8 @@ function Section({
 function CodeSticker() {
   return (
     <span className="sticker" style={{ "--tilt": "-8deg", "--d": "420ms" } as CSSProperties} aria-hidden>
-      <span className="grid size-[46px] place-items-center rounded-[13px] border-[2.5px] border-white bg-accent shadow-[0_4px_12px_rgb(0_0_0/0.4)]">
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" className="size-6">
+      <span className="grid size-[1.28em] place-items-center rounded-[0.36em] border-[2.5px] border-white bg-accent shadow-[0_4px_12px_rgb(0_0_0/0.4)]">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" className="size-[0.67em]">
           <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13" />
         </svg>
       </span>
@@ -198,10 +176,10 @@ function ToggleSticker() {
   return (
     <span className="sticker" style={{ "--tilt": "-4deg", "--d": "560ms" } as CSSProperties} aria-hidden>
       <span
-        className="toggle-track flex h-[30px] w-[54px] items-center justify-end rounded-full border-[2.5px] border-white bg-accent p-[3px] shadow-[0_4px_12px_rgb(0_0_0/0.4)]"
+        className="toggle-track flex h-[0.83em] w-[1.5em] items-center justify-end rounded-full border-[2.5px] border-white bg-accent p-[0.08em] shadow-[0_4px_12px_rgb(0_0_0/0.4)]"
         style={{ "--d": "800ms" } as CSSProperties}
       >
-        <span className="toggle-knob size-[19px] rounded-full bg-white" style={{ "--d": "800ms" } as CSSProperties} />
+        <span className="toggle-knob size-[0.53em] rounded-full bg-white" style={{ "--d": "800ms" } as CSSProperties} />
       </span>
     </span>
   );
@@ -216,7 +194,7 @@ function CatSticker() {
         width={46}
         height={46}
         loading="eager"
-        className="size-[46px] rounded-full border-[2.5px] border-white object-cover shadow-[0_4px_12px_rgb(0_0_0/0.4)]"
+        className="size-[1.28em] rounded-full border-[2.5px] border-white object-cover shadow-[0_4px_12px_rgb(0_0_0/0.4)]"
       />
     </span>
   );
