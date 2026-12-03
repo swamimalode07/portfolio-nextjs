@@ -8,9 +8,11 @@
   --soft: #b4b4bb;
   --accent: #ff9124;
   --line: rgb(255 255 255 / 0.14);
-  --hover: rgb(255 255 255 / 0.07);
-  --dock: rgb(28 28 30 / 0.75);
-  --tooltip: #2c2c2e;
+  --glass-fill: rgb(38 38 42 / 0.42);
+  --glass-sheen: rgb(255 255 255 / 0.1);
+  --glass-rim: rgb(255 255 255 / 0.4);
+  --glass-rim-lo: rgb(255 255 255 / 0.05);
+  --glass-shadow: 0 14px 36px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.3);
   color-scheme: dark;
 }
 
@@ -21,9 +23,11 @@
   --soft: #55554f;
   --accent: #f0820f;
   --line: rgb(0 0 0 / 0.14);
-  --hover: rgb(0 0 0 / 0.05);
-  --dock: rgb(255 255 255 / 0.75);
-  --tooltip: #ffffff;
+  --glass-fill: rgb(255 255 255 / 0.5);
+  --glass-sheen: rgb(255 255 255 / 0.75);
+  --glass-rim: rgb(255 255 255 / 1);
+  --glass-rim-lo: rgb(0 0 0 / 0.07);
+  --glass-shadow: 0 14px 36px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.06);
   color-scheme: light;
 }
 
@@ -34,9 +38,6 @@
   --color-soft: var(--soft);
   --color-accent: var(--accent);
   --color-line: var(--line);
-  --color-hover: var(--hover);
-  --color-dock: var(--dock);
-  --color-tooltip: var(--tooltip);
   --font-sans: var(--font-allo);
 }
 
@@ -100,6 +101,47 @@ body {
 .group:hover .morph {
   font-weight: 640;
   font-variation-settings: "ROND" 100;
+}
+
+/* Liquid glass: blurred, saturated backdrop; a rim that catches light at
+   the top-left and again faintly at the bottom-right; a soft top sheen. */
+.glass {
+  isolation: isolate;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(18px) saturate(1.9);
+  backdrop-filter: blur(18px) saturate(1.9);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 1px rgb(255 255 255 / 0.1),
+    inset 0 -1px 1px rgb(0 0 0 / 0.06);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--glass-rim),
+    var(--glass-rim-lo) 38%,
+    var(--glass-rim-lo) 68%,
+    color-mix(in srgb, var(--glass-rim) 45%, transparent)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--glass-sheen), transparent 60%);
+  pointer-events: none;
 }
 
 /* Dock slides up from below the fold. Uses transform, since the dock's

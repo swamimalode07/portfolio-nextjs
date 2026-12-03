@@ -8,7 +8,7 @@ export function Dock({ links, timeZone }: { links: DockLink[]; timeZone: string 
   return (
     <nav
       aria-label="Links"
-      className="dock-in fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-[22px] border border-line bg-dock p-1.5 shadow-[0_12px_40px_rgb(0_0_0/0.25)] backdrop-blur-xl backdrop-saturate-150"
+      className="glass dock-in fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-0.5 rounded-full p-1.5"
     >
       {links.map(({ label, href, icon: Icon }) => (
         <a
@@ -17,18 +17,15 @@ export function Dock({ links, timeZone }: { links: DockLink[]; timeZone: string 
           aria-label={label}
           target={href.startsWith("http") ? "_blank" : undefined}
           rel="noreferrer"
-          className="group relative grid size-11 place-items-center rounded-2xl text-soft transition-[translate,scale,background-color,color] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:scale-110 hover:bg-hover hover:text-accent active:scale-95"
+          className="relative grid size-10 place-items-center rounded-full text-soft transition-colors duration-200 hover:text-fg"
         >
-          <Icon className="size-[19px]" />
-          <span className="pointer-events-none absolute -top-9 rounded-lg border border-line bg-tooltip px-2 py-1 text-xs font-medium whitespace-nowrap text-fg opacity-0 shadow-lg transition duration-150 group-hover:-translate-y-0.5 group-hover:opacity-100">
-            {label}
-          </span>
+          <Icon className="size-[18px]" />
         </a>
       ))}
 
-      <span className="mx-1 h-6 w-px bg-line" aria-hidden />
+      <span className="relative mx-1.5 h-5 w-px bg-line" aria-hidden />
 
-      <span className="flex items-center gap-2 pr-3 pl-1.5 text-[13px] font-medium text-soft">
+      <span className="relative flex items-center gap-2 pr-3.5 pl-1 text-[13px] font-medium text-soft tabular-nums">
         <span className="relative flex size-1.5" aria-hidden>
           <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60" />
           <span className="relative size-1.5 rounded-full bg-accent" />
