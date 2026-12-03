@@ -32,19 +32,3 @@ export function MailIcon({ className }: IconProps) {
     </svg>
   );
 }
-
-export function ArrowIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <path d="M7 17 17 7M8 7h9v9" />
-    </svg>
-  );
-}
-
-export function StarIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <path d="M12 2.8 14.8 8.6l6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z" />
-    </svg>
-  );
-}

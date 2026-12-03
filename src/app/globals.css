@@ -1,21 +1,48 @@
 @import "tailwindcss";
 
+/* Theme tokens. Dark is the default; the toggle sets data-theme="light". */
+:root {
+  --bg: #141414;
+  --fg: #f4f4f5;
+  --muted: #9a9aa2;
+  --soft: #b4b4bb;
+  --accent: #ff9124;
+  --line: rgb(255 255 255 / 0.14);
+  --hover: rgb(255 255 255 / 0.07);
+  --dock: rgb(28 28 30 / 0.75);
+  --tooltip: #2c2c2e;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #fdfdfc;
+  --fg: #21201c;
+  --muted: #63635e;
+  --soft: #55554f;
+  --accent: #f0820f;
+  --line: rgb(0 0 0 / 0.14);
+  --hover: rgb(0 0 0 / 0.05);
+  --dock: rgb(255 255 255 / 0.75);
+  --tooltip: #ffffff;
+  color-scheme: light;
+}
+
 @theme inline {
-  --color-bg: #141414;
-  --color-card: #242424;
-  --color-bubble: #353537;
-  --color-chip: #2e2e2e;
-  --color-fg: #f4f4f5;
-  --color-muted: #9a9aa2;
-  --color-soft: #b4b4bb;
-  --color-accent: #ff9124;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-dock: var(--dock);
+  --color-tooltip: var(--tooltip);
   --font-sans: var(--font-allo);
 }
 
 html {
-  background: var(--color-bg);
-  color: var(--color-fg);
-  color-scheme: dark;
+  background: var(--bg);
+  color: var(--fg);
 }
 
 body {
@@ -27,14 +54,12 @@ body {
   background: color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
-/* Faint dot grid that fades out down the page. */
-.dot-grid {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(to bottom, #000, transparent 70%);
+/* Theme switch: the new theme grows out of the toggle as a circle
+   (origin and radius set from JS). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Entrance: fade up out of a slight blur. Stagger with --d. */
@@ -50,15 +75,16 @@ body {
   }
 }
 
-/* Stickers pop in with a small overshoot, then settle at their tilt. */
+/* Sticker-style toggle: pops in with a small overshoot, settles at its tilt. */
 .sticker {
   display: inline-flex;
   vertical-align: middle;
-  margin: -0.2em 0.12em 0;
   rotate: var(--tilt, 0deg);
   animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   animation-delay: var(--d, 0ms);
-  transition: rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition:
+    rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .sticker:hover {
   rotate: 0deg;
@@ -72,23 +98,9 @@ body {
   }
 }
 
-.toggle-knob {
-  animation: knob 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes knob {
-  from {
-    translate: -100% 0;
-  }
-}
-.toggle-track {
-  animation: track 0.5s ease both;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes track {
-  from {
-    background: #4a4a4d;
-  }
+/* Theme toggle knob slides between ends. */
+.theme-knob {
+  transition: translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* Dock slides up from below the fold. Uses transform, since the dock's
@@ -100,44 +112,6 @@ body {
   from {
     opacity: 0;
     transform: translateY(120%);
-  }
-}
-
-.bubble-in {
-  animation: bubble 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) both;
-  transform-origin: bottom left;
-}
-.bubble-in-right {
-  animation: bubble 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) both;
-  transform-origin: bottom right;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes bubble {
-  from {
-    opacity: 0;
-    scale: 0.85;
-  }
-}
-
-.typing span {
-  animation: typing 1s ease-in-out infinite;
-}
-.typing span:nth-child(2) {
-  animation-delay: 0.15s;
-}
-.typing span:nth-child(3) {
-  animation-delay: 0.3s;
-}
-@keyframes typing {
-  0%,
-  60%,
-  100% {
-    opacity: 0.35;
-    translate: 0 0;
-  }
-  30% {
-    opacity: 1;
-    translate: 0 -2px;
   }
 }
 

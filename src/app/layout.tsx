@@ -13,13 +13,21 @@ const allo = localFont({
 
 export const metadata: Metadata = {
   title: profile.name,
-  description: `${profile.name}, ${profile.role}. I design and ship software that works and feels right.`,
+  description: `${profile.name}, ${profile.role}. Crafting design and iterating until everything feels right.`,
   icons: { icon: profile.avatar },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${allo.variable} antialiased`}>
+    // data-theme is set before paint by the script below, so the server markup differs on purpose.
+    <html lang="en" className={`${allo.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

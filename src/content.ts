@@ -15,24 +15,12 @@ export const socials = {
   website: "https://swamii.me",
 };
 
-export const chat = {
-  messages: [
-    "Hi! 👋 I'm open to new work.",
-    "I design and build interfaces with care, from the first sketch to the last micro-interaction.",
-    "Got something in mind?",
-  ],
-};
-
-export const featured = {
-  name: "Rare UI",
-  url: "https://rareui.com",
-  repo: "https://github.com/swamimalode07/rare-ui",
-  description:
-    "Rare, ready-to-use UI components and animations you can drop into your next project. Free and open source.",
-  stars: "2.7k",
-};
-
 export const projects = [
+  {
+    name: "rareui.com",
+    description: "Rare, animated React components. 2.7k stars, 1.4M+ pageviews.",
+    url: "https://rareui.com",
+  },
   {
     name: "SaaS Landing Page",
     description: "Landing page animated with Framer Motion",
