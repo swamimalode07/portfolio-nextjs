@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Dock } from "@/components/dock";
 import { GitHubIcon, GlobeIcon, MailIcon, XIcon } from "@/components/icons";
-import { StickerBoard } from "@/components/sticker-board";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { profile, projects, socials } from "@/content";
 
@@ -18,10 +17,8 @@ export default function Home() {
 
   return (
     <>
-      <main className="mx-auto max-w-[692px] px-6 pt-16 pb-40 text-base leading-[1.65] text-muted">
-        <StickerBoard avatar={profile.avatar} />
-
-        <header className="rise mt-14 flex items-center gap-3">
+      <main className="mx-auto max-w-[692px] px-6 pt-28 pb-40 text-base leading-[1.65] text-muted">
+        <header className="rise flex items-center gap-3">
           <Image src={profile.avatar} alt="" width={40} height={40} preload className="size-10 rounded-full" />
           <div className="leading-6">
             <h1 className="morph font-medium text-fg">{profile.name}</h1>
