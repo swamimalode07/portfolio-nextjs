@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { profile } from "@/content";
+import { Dock } from "@/components/dock";
+import { GitHubIcon, GlobeIcon, MailIcon, XIcon } from "@/components/icons";
+import { profile, socials } from "@/content";
 import "./globals.css";
 
 // Allo by Josh Puckett — https://allo.joshpuckett.me (SIL OFL 1.1)
@@ -11,6 +13,21 @@ const allo = localFont({
   display: "swap",
 });
 
+// Open Runde Semibold: the Rare UI wordmark, as set on rareui.com.
+const runde = localFont({
+  src: "../fonts/OpenRunde-Semibold.woff2",
+  variable: "--font-runde",
+  weight: "600",
+  display: "swap",
+});
+
+const links = [
+  { label: "X", href: socials.x, icon: XIcon },
+  { label: "GitHub", href: socials.github, icon: GitHubIcon },
+  { label: "Website", href: socials.website, icon: GlobeIcon },
+  { label: "Email", href: `mailto:${profile.email}`, icon: MailIcon },
+];
+
 export const metadata: Metadata = {
   title: profile.name,
   description: `${profile.name}, ${profile.role}. Crafting design and iterating until everything feels right.`,
@@ -20,7 +37,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-theme is set before paint by the script below, so the server markup differs on purpose.
-    <html lang="en" className={`${allo.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${allo.variable} ${runde.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -28,7 +45,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        {children}
+        <Dock links={links} />
+      </body>
     </html>
   );
 }

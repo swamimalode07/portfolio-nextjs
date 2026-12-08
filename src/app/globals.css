@@ -90,7 +90,7 @@ body {
   font-variation-settings: "ROND" 100;
   color: var(--fg);
 }
-.group:hover .axis:not([data-on="true"]) {
+.axis:not([data-on="true"]):hover {
   font-weight: 480;
   color: var(--soft);
 }
@@ -102,6 +102,181 @@ body {
   font-variation-settings: "ROND" 100;
 }
 
+/* Rare UI's wordmark: its own typeface, and its orange on hover. */
+.rareui {
+  font-family: var(--font-runde), var(--font-sans);
+  font-weight: 600;
+  color: var(--fg);
+  white-space: nowrap;
+  transition: color 0.15s ease-out;
+}
+.rareui:hover,
+.rareui:focus-visible {
+  color: #fc4c01;
+}
+
+/* Section icons. Each has its own animation, played while its section is
+   hovered: the pin pings, the award
+   sways, the folder flap swings open, the globe spins. The
+   tinted faces also fill in a little. */
+.iso-tint {
+  fill-opacity: 0.3;
+  transition: fill-opacity 0.3s ease;
+}
+.group\/sec:hover .iso-tint {
+  fill-opacity: 0.5;
+}
+
+/* Pin: stays put and pings its location, rings spreading across the disc. */
+.iso-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.group\/sec:hover .iso-ping {
+  animation: iso-ping 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+.group\/sec:hover .iso-ping + .iso-ping {
+  animation-delay: 1.2s;
+}
+@keyframes iso-ping {
+  from {
+    transform: scale(0.1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Award: hangs from its top edge and sways once. */
+.iso-award {
+  transform-box: view-box;
+  transform-origin: 11px 2px;
+}
+.group\/sec:hover .iso-award {
+  animation: iso-sway 1.2s ease-in-out;
+}
+@keyframes iso-sway {
+  25% {
+    transform: rotate(9deg);
+  }
+  55% {
+    transform: rotate(-6deg);
+  }
+  80% {
+    transform: rotate(2.5deg);
+  }
+}
+
+/* Folder: the front flap tips forward about 25° on its bottom hinge. In this
+   2:1 isometric view that's an affine map that keeps the hinge direction
+   (1, 0.5) fixed and swings "up" toward the viewer; origin sits on the hinge.
+   The sheet inside rises a little as it opens. */
+.iso-flap {
+  transform-box: view-box;
+  transform-origin: 10px 20px;
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.group\/sec:hover .iso-flap {
+  transform: matrix(0.82, 0.137, 0.359, 0.727, 0, 0);
+}
+.iso-sheet {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s;
+}
+.group\/sec:hover .iso-sheet {
+  transform: translateY(-3px);
+}
+
+/* Globe: one full spin with a soft wind-up and settle. */
+.iso-globe {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.group\/sec:hover .iso-globe {
+  transform: rotate(360deg);
+}
+
+/* Worked with: logo tiles dealt in an overlapping, hand-tilted stack. Hovering
+   the stack fans it out and straightens it; the hovered tile lifts. */
+.work-deck ul {
+  padding-top: 6px;
+}
+.work-deck li {
+  position: relative;
+  margin-left: -14px;
+  transition: margin 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.work-deck li:first-child {
+  margin-left: 0;
+}
+.work-deck:hover li:not(:first-child),
+.work-deck:focus-within li:not(:first-child) {
+  margin-left: 10px;
+}
+.work-tile {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  outline: none;
+  rotate: var(--tilt);
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 8px 18px -8px rgb(0 0 0 / 0.45);
+  transition:
+    rotate 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),
+    translate 0.4s cubic-bezier(0.34, 1.7, 0.5, 1),
+    scale 0.4s cubic-bezier(0.34, 1.7, 0.5, 1),
+    opacity 0.25s ease-out,
+    box-shadow 0.3s ease-out;
+}
+.work-deck:hover .work-tile,
+.work-deck:focus-within .work-tile {
+  rotate: 0deg;
+}
+.work-deck:has(.work-tile[data-on="true"]) .work-tile:not([data-on="true"]) {
+  opacity: 0.5;
+}
+.work-deck .work-tile[data-on="true"] {
+  translate: 0 -6px;
+  scale: 1.08;
+  rotate: calc(var(--tilt) * -0.5);
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 16px 28px -10px rgb(0 0 0 / 0.55);
+}
+.work-tile:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 5px var(--accent);
+}
+/* Caption swaps by remounting; each new line blurs up into place. */
+.work-caption {
+  display: inline-block;
+  animation: work-caption 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes work-caption {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(6px);
+  }
+}
+
+/* Hover prompt in the caption, so the tiles read as clickable. */
+.work-tile {
+  position: relative;
+}
+.work-cta {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--fg);
+  animation: work-caption 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both;
+}
 /* Dock slides up from below the fold. Uses transform, since the dock's
    centering uses the separate `translate` property. */
 .dock-in {
