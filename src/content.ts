@@ -15,29 +15,14 @@ export const socials = {
 
 export const projects = [
   {
-    name: "rareui.com",
+    name: "Rare UI",
     description: "Rare, animated React components. 1.4M+ pageviews.",
     meta: "★ 2.7k",
     url: "https://rareui.com",
   },
   {
-    name: "SaaS Landing Page",
-    description: "Landing page animated with Framer Motion",
-    url: "https://saa-s-landing-page-eight.vercel.app/",
-  },
-  {
-    name: "Rimigo",
-    description: "Landing page revamp for Rimigo",
-    url: "https://rimigo-landing.vercel.app",
-  },
-  {
-    name: "Clueso",
-    description: "Marketing page for Clueso",
-    url: "https://clueso.swamii.me",
-  },
-  {
-    name: "ShadowStudio",
-    description: "shadowstudio.swamii.me",
-    url: "https://shadowstudio.swamii.me/",
+    name: "VidStudio",
+    description: "A video editor for creating and editing videos.",
+    url: "https://vidstudio.live",
   },
 ];
