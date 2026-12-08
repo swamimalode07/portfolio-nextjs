@@ -289,6 +289,23 @@ body {
   }
 }
 
+/* Rath footer: one traced SVG per theme. The hidden one is display:none,
+   so with loading="lazy" it never downloads. Edges and base fade into the page. */
+.rath-art {
+  mask-image:
+    linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent), linear-gradient(180deg, #000 78%, transparent);
+  mask-composite: intersect;
+}
+.rath-light {
+  display: none;
+}
+:root[data-theme="light"] .rath-light {
+  display: block;
+}
+:root[data-theme="light"] .rath-dark {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
