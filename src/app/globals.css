@@ -114,6 +114,29 @@ body {
   }
 }
 
+/* Temple pillar: its framed edge stands flush against the right of the
+   window, floor to ceiling. Where the gutter is narrower than the pillar,
+   the carved side is cropped rather than the pillar shrinking. Theme-tinted. */
+.pillar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100svh;
+  width: min(100svh * 0.377, (100vw - 692px) / 2 - 24px);
+  background: var(--soft);
+  opacity: 0.3;
+  mask: url(/pillar.svg) right top / auto 100% no-repeat;
+  pointer-events: none;
+}
+:root[data-theme="light"] .pillar {
+  opacity: 0.42;
+}
+@media (max-width: 1000px) {
+  .pillar {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
