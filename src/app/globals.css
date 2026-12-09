@@ -289,6 +289,34 @@ body {
   }
 }
 
+/* Section separator: a full-width hairline that runs out of the wing tips of
+   a small scrolled ornament, tinted like the temple pillar. */
+.ornament-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  height: 30px;
+  color: var(--soft);
+  opacity: 0.24;
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-top: 17px; /* level with the wing tips */
+  background: currentColor;
+}
+.ornament {
+  width: 90px;
+  aspect-ratio: 2810 / 950;
+  background: currentColor;
+  mask: url(/ornament.svg) center / 100% 100% no-repeat;
+}
+:root[data-theme="light"] .ornament-rule {
+  opacity: 0.36;
+}
+
 /* Temple pillar: its framed edge stands flush against the right of the
    window, floor to ceiling. Where the gutter is narrower than the pillar,
    the carved side is cropped rather than the pillar shrinking. Theme-tinted. */

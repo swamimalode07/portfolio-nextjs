@@ -95,7 +95,11 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="group/sec rise mt-28" style={delay(d)}>
+    // The rule sits in the middle of the old 112px gap: 41 + 30 + 41.
+    <section className="group/sec rise mt-[41px]" style={delay(d)}>
+      <div aria-hidden className="ornament-rule mb-[41px]">
+        <span className="ornament" />
+      </div>
       <h2 className="relative mb-5 leading-6 font-medium text-fg">
         {/* Hangs in the left gutter so the title lines up with the body text. */}
         <Icon className="absolute top-[3px] -left-7 size-[18px] text-fg max-sm:hidden" />
