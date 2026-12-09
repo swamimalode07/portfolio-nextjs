@@ -10,73 +10,94 @@ const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-[692px] px-6 pt-28 pb-40 text-base leading-[1.65] text-muted">
-      <header className="rise flex items-center gap-3">
-        <Image src={profile.avatar} alt="" width={40} height={40} preload className="size-10 rounded-full" />
-        <div className="leading-6">
-          <h1 className="morph font-medium text-fg">{profile.name}</h1>
-          <p className="font-medium">{profile.role}</p>
+    <>
+      {/* A matched pair of pillars, brackets reaching in toward the doorway. */}
+      <div aria-hidden className="jamb jamb-l" />
+      <div aria-hidden className="jamb jamb-r" />
+
+      <main className="door text-base leading-[1.65] text-muted">
+        <span aria-hidden className="door-top" />
+        <span aria-hidden className="door-side-l" />
+        <span aria-hidden className="door-side-r" />
+        <span aria-hidden className="door-bottom" />
+
+        {/* The name, set in the arch like an inscription over the door. */}
+        <header className="door-head rise flex flex-col items-center text-center">
+          <Image src={profile.avatar} alt="" width={44} height={44} preload className="size-11 rounded-full" />
+          <h1 className="mt-4 font-display text-[56px] leading-none text-fg">{profile.name}</h1>
+          <p className="mt-1 font-medium">{profile.role}</p>
+          <div className="mt-4">
+            <ThemeToggle />
+          </div>
+        </header>
+
+        <div aria-hidden className="ornament-rule">
+          <i />
         </div>
-        <div className="ml-auto self-start pt-0.5">
-          <ThemeToggle />
-        </div>
-      </header>
 
-      <Section title="Currently" icon={IsoPinIcon} d={80}>
-        <p>
-          The first design engineer at{" "}
-          <a
-            href="https://link.me"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Linkme"
-            className="group inline-block rounded-sm text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <LinkmeLogo className="inline-block h-[0.75em] w-auto align-[-0.02em]" />
-          </a>
-          . On the side I build{" "}
-          <a href="https://rareui.com" target="_blank" rel="noreferrer" className="rareui">
-            Rare UI
-          </a>
-          , an open-source library of rare, animated React components. Crafting design and iterating until everything
-          feels right.
-        </p>
-      </Section>
+        <Section title="Currently" icon={IsoPinIcon} d={80}>
+          <p>
+            The first design engineer at{" "}
+            <a
+              href="https://link.me"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Linkme"
+              className="group inline-block rounded-sm text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <LinkmeLogo className="inline-block h-[0.75em] w-auto align-[-0.02em]" />
+            </a>
+            . On the side I build{" "}
+            <a href="https://rareui.com" target="_blank" rel="noreferrer" className="rareui">
+              Rare UI
+            </a>
+            , an open-source library of rare, animated React components. Crafting design and iterating until everything
+            feels right.
+          </p>
+        </Section>
 
-      <Section title="Worked with" icon={IsoAwardIcon} d={160}>
-        <WorkList />
-      </Section>
+        <Section title="Worked with" icon={IsoAwardIcon} d={160}>
+          <WorkList />
+        </Section>
 
-      <Section title="Projects" icon={IsoFolderIcon} d={240}>
-        <ul className="flex flex-col gap-7">
-          {projects.map((p) => (
-            <li key={p.name}>
-              <a href={p.url} target="_blank" rel="noreferrer" className="group block leading-6">
-                <span className="flex items-baseline gap-2 text-fg">
-                  <span className="morph">{p.name}</span>
-                  {/* Allo turns a typed "->" into an arrow (clig). */}
-                  <span
-                    aria-hidden
-                    className="-translate-x-1.5 text-accent opacity-0 transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-0 group-hover:opacity-100"
-                  >
-                    -&gt;
+        <Section title="Projects" icon={IsoFolderIcon} d={240}>
+          <ul className="flex flex-col gap-7">
+            {projects.map((p) => (
+              <li key={p.name}>
+                <a href={p.url} target="_blank" rel="noreferrer" className="group block leading-6">
+                  <span className="flex items-baseline gap-2 text-fg">
+                    <span className="morph">{p.name}</span>
+                    {/* Allo turns a typed "->" into an arrow (clig). */}
+                    <span
+                      aria-hidden
+                      className="-translate-x-1.5 text-accent opacity-0 transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-0 group-hover:opacity-100"
+                    >
+                      -&gt;
+                    </span>
+                    {p.meta && <span className="ml-auto text-sm text-muted tabular-nums">{p.meta}</span>}
                   </span>
-                  {p.meta && <span className="ml-auto text-sm text-muted tabular-nums">{p.meta}</span>}
-                </span>
-                <span className="block">{p.description}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Section>
+                  <span className="block">{p.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-      <Section title="More" icon={IsoGlobeIcon} d={320}>
-        <p>
-          You can see more of my work on <A href={socials.x}>X</A> and more of my code on{" "}
-          <A href={socials.github}>GitHub</A>.
-        </p>
-      </Section>
-    </main>
+        <Section title="More" icon={IsoGlobeIcon} d={320}>
+          <p>
+            You can see more of my work on <A href={socials.x}>X</A> and more of my code on{" "}
+            <A href={socials.github}>GitHub</A>.
+          </p>
+        </Section>
+      </main>
+
+      {/* The steps the doorway stands on. */}
+      <div aria-hidden className="steps">
+        <i style={{ width: "calc(var(--door) + 16px)" }} />
+        <i style={{ width: "calc(var(--door) + 32px)" }} />
+        <i style={{ width: "calc(var(--door) + 48px)" }} />
+      </div>
+    </>
   );
 }
 
@@ -92,10 +113,10 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="group/sec rise mt-28" style={delay(d)}>
-      <h2 className="relative mb-5 leading-6 font-medium text-fg">
+    <section className="group/sec rise mt-28 first-of-type:mt-0" style={delay(d)}>
+      <h2 className="relative mb-4 font-display text-[26px] leading-8 text-fg">
         {/* Hangs in the left gutter so the title lines up with the body text. */}
-        <Icon className="absolute top-[3px] -left-7 size-[18px] text-fg max-sm:hidden" />
+        <Icon className="absolute top-[7px] -left-7 size-[18px] text-fg max-sm:hidden" />
         {title}
       </h2>
       {children}

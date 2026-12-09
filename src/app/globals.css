@@ -6,7 +6,7 @@
   --fg: #f4f4f5;
   --muted: #9a9aa2;
   --soft: #b4b4bb;
-  --accent: #ff9124;
+  --accent: #e0603f;
   --line: rgb(255 255 255 / 0.14);
   --pill: #181818;
   --chip: #202020;
@@ -19,7 +19,7 @@
   --fg: #21201c;
   --muted: #63635e;
   --soft: #55554f;
-  --accent: #f0820f;
+  --accent: #c2462a;
   --line: rgb(0 0 0 / 0.14);
   --pill: #f5f5f3;
   --chip: #ebebe8;
@@ -38,6 +38,7 @@
   --color-chip: var(--chip);
   --color-pill-edge: var(--pill-edge);
   --font-sans: var(--font-allo);
+  --font-display: var(--font-fraunces);
 }
 
 html {
@@ -48,6 +49,16 @@ html {
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
   font-variation-settings: "ROND" 50;
+}
+
+/* The display face, soft and a little wonky, like old printed type. */
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 560;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1;
+  letter-spacing: -0.01em;
 }
 
 ::selection {
@@ -277,6 +288,63 @@ body {
   color: var(--fg);
   animation: work-caption 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both;
 }
+/* Dock: a plaque in the doorway's thin double rule, same muted line. */
+:root {
+  --art-line: color-mix(in srgb, var(--soft) 30%, transparent);
+}
+:root[data-theme="light"] {
+  --art-line: color-mix(in srgb, var(--soft) 42%, transparent);
+}
+.dock {
+  padding: 2px 22px;
+  background: var(--bg);
+  border: 1.25px solid var(--art-line);
+  outline: 1.25px solid var(--art-line);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+/* Rosettes sit on the plaque's ends like the bosses at the doorway's corners. */
+.dock-rosette {
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  translate: -50% -50%;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--art-line);
+  stroke-width: 1.25px;
+}
+.dock-rosette.translate-x-full {
+  translate: 50% -50%;
+}
+/* The section ornament rides the plaque's top edge. */
+.dock-crest {
+  position: absolute;
+  top: -4.6px;
+  left: 50%;
+  width: 62px;
+  height: 22px;
+  translate: -50% -50%;
+  padding: 0 6px;
+  background: var(--bg);
+}
+.dock-crest::after {
+  content: "";
+  position: absolute;
+  inset: 2px 6px;
+  background: var(--art-line);
+  mask: url(/door/ornament.svg) center / contain no-repeat;
+}
+.dock-mark {
+  width: 5px;
+  height: 5px;
+  margin: 0 4px;
+  rotate: 45deg;
+  border: 1.25px solid var(--art-line);
+}
+
 /* Dock slides up from below the fold. Uses transform, since the dock's
    centering uses the separate `translate` property. */
 .dock-in {
@@ -287,6 +355,153 @@ body {
     opacity: 0;
     transform: translateY(120%);
   }
+}
+
+/* The page is a temple doorway, drawn in one thin line, in the same muted
+   grey as everything else. --door is the doorway's width; every piece of the
+   frame scales from it. */
+:root {
+  --door: min(960px, 100vw - 24px);
+}
+.door,
+.jamb,
+.steps {
+  --art: 0.3;
+}
+:root[data-theme="light"] :is(.door, .jamb, .steps) {
+  --art: 0.42;
+}
+
+/* The doorway frame: a cusped arch, vine borders that stretch to the page's
+   length, and a flowered sill. The header sits inside the arch's opening,
+   which is about half the doorway wide at its foot. */
+.door {
+  position: relative;
+  width: var(--door);
+  margin: 40px auto 0;
+  padding: calc(var(--door) * 0.215) calc(var(--door) * 0.1004 + clamp(16px, var(--door) * 0.053, 40px))
+    calc(var(--door) * 0.119 + 56px) calc(var(--door) * 0.0832 + clamp(16px, var(--door) * 0.053, 40px));
+}
+.door-head {
+  width: calc(var(--door) * 0.5);
+  margin-inline: auto;
+}
+.door-top,
+.door-side-l,
+.door-side-r,
+.door-bottom {
+  position: absolute;
+  background: var(--soft);
+  opacity: var(--art);
+  pointer-events: none;
+}
+.door-top {
+  inset: 0 0 auto;
+  height: calc(var(--door) * 0.4405);
+  mask: url(/door/top.png) 0 0 / 100% 100% no-repeat;
+}
+.door-bottom {
+  inset: auto 0 0;
+  height: calc(var(--door) * 0.119);
+  mask: url(/door/bottom.png) 0 0 / 100% 100% no-repeat;
+}
+.door-side-l,
+.door-side-r {
+  top: calc(var(--door) * 0.4405);
+  bottom: calc(var(--door) * 0.119);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.door-side-l {
+  left: 0;
+  width: calc(var(--door) * 0.0832);
+  mask-image: url(/door/side-l.png);
+}
+.door-side-r {
+  right: 0;
+  width: calc(var(--door) * 0.1004);
+  mask-image: url(/door/side-r.png);
+}
+
+/* The one ornament on the page: a hairline running out of the wing tips of a
+   small scrolled ornament, under the name. */
+.ornament-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  height: 30px;
+  margin: 41px 0;
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-top: 17px; /* level with the wing tips */
+  background: var(--art-line);
+}
+.ornament-rule i {
+  width: 90px;
+  aspect-ratio: 2810 / 950;
+  background: var(--accent);
+  opacity: 0.85;
+  mask: url(/door/ornament.svg) center / 100% 100% no-repeat;
+}
+
+/* The pillars: a matched pair, floor to ceiling at the edges of the window,
+   brackets reaching in toward the doorway. Where the room either side of the
+   door is narrower than a pillar, its carved inner side is cropped rather
+   than the pillar shrinking; with too little room they step aside. */
+.jamb {
+  position: fixed;
+  top: 0;
+  height: 100svh;
+  width: min(100svh * 0.377, (100vw - var(--door)) / 2 - 16px);
+  background: var(--soft);
+  opacity: var(--art);
+  mask: url(/door/pillar.png) right top / auto 100% no-repeat;
+  pointer-events: none;
+}
+.jamb-r {
+  right: 0;
+}
+.jamb-l {
+  left: 0;
+  scale: -1 1;
+}
+@supports (animation-timeline: scroll()) {
+  .jamb {
+    animation: jamb-fade linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 85vh;
+  }
+  @keyframes jamb-fade {
+    to {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 1239px) {
+  .jamb {
+    display: none;
+  }
+}
+
+/* The steps the doorway stands on, widening toward the floor. */
+.steps {
+  display: grid;
+  justify-items: center;
+  padding-bottom: 120px; /* clear of the dock */
+}
+.steps i {
+  display: block;
+  height: 14px;
+  border: 1.25px solid var(--soft);
+  border-top: 0;
+  opacity: var(--art);
+}
+.steps i:first-child {
+  border-top: 1.25px solid var(--soft);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fraunces } from "next/font/google";
 import localFont from "next/font/local";
 import { Dock } from "@/components/dock";
 import { GitHubIcon, GlobeIcon, MailIcon, XIcon } from "@/components/icons";
@@ -21,6 +22,15 @@ const runde = localFont({
   display: "swap",
 });
 
+// Display face for the name and section titles: a soft, slightly wonky
+// serif that sits well beside the hand-printed doorway.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  axes: ["SOFT", "WONK", "opsz"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
 const links = [
   { label: "X", href: socials.x, icon: XIcon },
   { label: "GitHub", href: socials.github, icon: GitHubIcon },
@@ -37,7 +47,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-theme is set before paint by the script below, so the server markup differs on purpose.
-    <html lang="en" className={`${allo.variable} ${runde.variable} antialiased`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${allo.variable} ${runde.variable} ${fraunces.variable} antialiased`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
